@@ -1,0 +1,12 @@
+{
+  "name": "lychee",
+  "version": "0.0.1",
+  "description": "lychee code",
+  "keywords": [
+    "lychee",
+    "vue"
+  ],
+  "author": "pxhnice",
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1"
+}

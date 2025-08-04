@@ -1,0 +1,57 @@
+{
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "docs",
+    "play"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": " node scripts/dev.js",
+    "build": "node scripts/build.js",
+    "lint": "eslint . --ext .js,.ts",
+    "format": "prettier --write --cache .",
+    "prepare": "husky"
+  },
+  "author": "pxhnice",
+  "license": "ISC",
+  "dependencies": {
+    "@lychee/core": "workspace:*",
+    "@lychee/expansions": "workspace:*",
+    "@lychee/utils": "workspace:*",
+    "vue": "^3.5.18"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@pnpm/types": "^1000.7.0",
+    "@types/node": "^24.1.0",
+    "cz-git": "^1.12.0",
+    "eslint": "^9.32.0",
+    "eslint-plugin-vue": "^10.4.0",
+    "fast-glob": "^3.3.3",
+    "gulp": "^5.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
+    "prettier": "^3.6.2",
+    "rollup": "^4.46.2",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.38.0",
+    "vue-eslint-parser": "^10.2.0"
+  },
+  "engines": {
+    "node": ">=21.0.0",
+    "pnpm": ">=10.13.1"
+  },
+  "config": {
+    "commitlint": {
+      "path": "./node_modules/cz-git"
+    }
+  },
+  "lint-staged": {
+    "*.{vue,js,jsx,ts,tsx,json,md}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
+}

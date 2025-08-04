@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "es2018",
+    "module": "esnext",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "outDir": "dist",
+    "sourceMap": false,
+    "allowJs": false,
+    "esModuleInterop": true,
+    "removeComments": false,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "@lychee/core": ["./packages/core"],
+      "@lychee/expansions": ["./packages/expansions"]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@lychee/utils",
+  "version": "0.0.1",
+  "main": "index.ts",
+  "author": "pxhnice",
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1"
+}

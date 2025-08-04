@@ -1,0 +1,10 @@
+# Package
+node_modules
+
+# System
+.DS_Store
+
+dist
+
+# Files
+docs/.vitepress/cache

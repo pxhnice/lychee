@@ -1,0 +1,8 @@
+{
+  "name": "lychee-play",
+  "version": "0.0.1",
+  "scripts": {},
+  "author": "pxhnice",
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1"
+}
