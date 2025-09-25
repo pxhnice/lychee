@@ -3,8 +3,9 @@
   "compilerOptions": {
     "composite": true,
     "skipLibCheck": true,
+    "types": ["node"],
     "lib": ["esnext", "dom"]
   },
-  "include": ["packages"],
+  "include": ["packages", "typings/**/*.d.ts"],
   "exclude": ["node_modules", "**/dist"]
 }

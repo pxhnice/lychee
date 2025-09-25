@@ -8,5 +8,18 @@
   ],
   "author": "pxhnice",
   "license": "ISC",
-  "packageManager": "pnpm@10.13.1"
+  "packageManager": "pnpm@10.13.1",
+  "buildOptions": {
+    "name": "Lychee",
+    "formats": [
+      "global",
+      "cjs",
+      "esm-browser",
+      "esm-bundler"
+    ]
+  },
+  "dependencies": {
+    "@lychee/core": "workspace:^",
+    "@lychee/expansions": "workspace:^"
+  }
 }

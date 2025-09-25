@@ -1,0 +1,127 @@
+<script src="https://cdn.tailwindcss.com"></script>
+<link
+  href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"
+  rel="stylesheet"
+/>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script src="../dist/core.prod.js"></script>
+<style>
+  #lychee-code {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+  }
+  #lychee-materials {
+    width: 300px;
+    height: 100%;
+  }
+  #lychee-container {
+    height: 100%;
+    background-color: #edeeef;
+  }
+  #lychee-setting {
+    width: 300px;
+    height: 100%;
+  }
+  .drag-handle {
+    cursor: move;
+  }
+  .toolbar-button {
+    display: inline-block;
+    border: 1px solid #ccc;
+  }
+</style>
+
+<div id="lychee-code" class="flex">
+  <div id="lychee-materials" class="p-4">
+    <div id="materials" class="grid grid-cols-2 gap-4">
+      <div
+        draggable="true"
+        drag-tag="Button"
+        class="item1 draggable border border-neutral-200 rounded-md component-hover drag-handle texr-center p-2 text-center"
+      >
+        button
+      </div>
+      <div
+        draggable="true"
+        drag-tag="Input"
+        class="item1 draggable border border-neutral-200 rounded-md component-hover drag-handle texr-center p-2 text-center"
+      >
+        intput
+      </div>
+    </div>
+  </div>
+  <div id="lychee-container" class="flex-1"></div>
+  <div id="lychee-setting" class=""></div>
+</div>
+
+<script>
+  const { Lychee, Extension, useMaterialsDrag } = LycheeCore
+
+  const Button = Extension.create({
+    name: 'Button',
+    setOptions() {
+      return {
+        events: {
+          onClick: "function() { console.log(this,'Button clicked!') }",
+        },
+      }
+    },
+    toolbar() {
+      return `<div class="toolbar-button">
+                <div>
+                  <slot></slot>
+                </div>
+              </div>`
+    },
+    render() {
+      const { events } = this.getOptions()
+      return `<button>Click me</button>`
+    },
+    onMounted() {
+      let id = document.getElementById('button-warp')
+      console.log('onMounted', this)
+    },
+  })
+
+  const Input = Extension.create({
+    name: 'Input',
+    setOptions() {
+      return {
+        events: {
+          onInput: 'function(e) { console.log(e) }',
+        },
+      }
+    },
+    render() {
+      const { events } = this.getOptions()
+      return `<input> </input>`
+    },
+  })
+
+  const options = {
+    extensions: [Button, Input],
+  }
+
+  const lychee1 = Lychee('materials', {
+    group: {
+      name: 'lychee-group',
+      pull: 'clone',
+      put: false,
+    },
+    draggable: '.item1',
+    ...options,
+  })
+  const lychee2 = Lychee('lychee-container', {
+    group: {
+      name: 'lychee-group',
+      pull: 'clone',
+    },
+    draggable: '.item2',
+    ...options,
+  })
+
+  lychee2.on('change', params => {
+    // console.log(params)
+  })
+</script>

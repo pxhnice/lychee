@@ -6,6 +6,6 @@
     "types": ["node"],
     "lib": ["esnext"]
   },
-  "include": ["scripts/*"],
+  "include": ["scripts/*", "typings/**/*.d.ts"],
   "exclude": ["**/dist"]
 }

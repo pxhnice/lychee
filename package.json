@@ -19,6 +19,8 @@
     "@lychee/core": "workspace:*",
     "@lychee/expansions": "workspace:*",
     "@lychee/utils": "workspace:*",
+    "@types/sortablejs": "^1.15.8",
+    "sortablejs": "^1.15.6",
     "vue": "^3.5.18"
   },
   "devDependencies": {
@@ -27,6 +29,7 @@
     "@pnpm/types": "^1000.7.0",
     "@types/node": "^24.1.0",
     "cz-git": "^1.12.0",
+    "esbuild": "^0.25.8",
     "eslint": "^9.32.0",
     "eslint-plugin-vue": "^10.4.0",
     "fast-glob": "^3.3.3",

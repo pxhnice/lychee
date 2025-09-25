@@ -1,8 +1,21 @@
 {
   "name": "@lychee/core",
   "version": "0.0.1",
-  "main": "index.ts",
+  "main": "index.js",
   "author": "pxhnice",
   "license": "ISC",
-  "packageManager": "pnpm@10.13.1"
+  "packageManager": "pnpm@10.13.1",
+  "files": [
+    "index.js",
+    "dist"
+  ],
+  "buildOptions": {
+    "name": "LycheeCore",
+    "formats": [
+      "global",
+      "cjs",
+      "esm-browser",
+      "esm-bundler"
+    ]
+  }
 }
